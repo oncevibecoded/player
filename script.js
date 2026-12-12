@@ -444,7 +444,7 @@ function renderDayRecords(key) {
 
     const dayRecords = recordsByDay[key] || [];
     if (dayRecords.length === 0) {
-        recordsList.innerHTML = '<p class="no-records">На этот день записей нет.</p>';
+        recordsList.innerHTML = '<p class="no-records">На этот день матчей нет.</p>';
         return;
     }
 
