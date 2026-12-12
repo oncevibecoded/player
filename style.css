@@ -141,3 +141,196 @@ audio {
     width: 100%;
     margin: 15px 0;
 }
+/* ===== Вкладки ===== */
+#tabs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    background: #16213e;
+    color: #fff;
+    border: 2px solid transparent;
+    padding: 10px 24px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.tab-btn:hover {
+    background: #1f2a4a;
+}
+
+.tab-btn.active {
+    border-color: #e94560;
+    background: #1f2a4a;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+/* ===== Календарь записей ===== */
+#calendar-container {
+    background: #16213e;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 420px;
+    margin: 0 auto 25px;
+}
+
+#calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+#cal-month-label {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.cal-nav {
+    background: #e94560;
+    color: #fff;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    transition: background 0.2s;
+}
+
+.cal-nav:hover {
+    background: #c73652;
+}
+
+#calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    color: #8a8aa3;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+#calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.cal-day {
+    position: relative;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    background: #1a1a3e;
+    transition: background 0.15s;
+    user-select: none;
+}
+
+.cal-day.empty {
+    background: transparent;
+    cursor: default;
+}
+
+.cal-day:hover:not(.empty) {
+    background: #2a2a5e;
+}
+
+.cal-day.today {
+    outline: 2px solid #4a9eff;
+}
+
+.cal-day.selected {
+    background: #e94560;
+    font-weight: bold;
+}
+
+/* зелёная точка — есть записи */
+.cal-day.has-records::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #4ade80;
+}
+
+.cal-day.selected.has-records::after {
+    background: #fff;
+}
+
+/* ===== Карточки записей ===== */
+#records-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.record-card {
+    background: #16213e;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.record-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 20px;
+    margin-bottom: 12px;
+}
+
+.record-time {
+    color: #4ade80;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.record-match {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.record-name {
+    color: #b0b0c0;
+}
+
+.record-card iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 8px;
+    background: #000;
+    display: block;
+}
+
+.no-records {
+    text-align: center;
+    color: #8a8aa3;
+    padding: 20px;
+}
