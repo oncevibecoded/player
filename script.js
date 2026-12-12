@@ -462,19 +462,27 @@ function renderDayRecords(key) {
         `;
         card.appendChild(head);
 
-        const embedUrl = getVkEmbedUrl(rec.link);
-        if (embedUrl) {
-            const iframe = document.createElement('iframe');
-            iframe.src = embedUrl;
-            iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;';
-            iframe.allowFullscreen = true;
-            iframe.loading = 'lazy';
-            card.appendChild(iframe);
-        } else {
+// Если поле "ссылка" пустое — показываем "нет ссылки"
+        if (!rec.link || !rec.link.trim()) {
             const p = document.createElement('p');
             p.className = 'no-records';
-            p.textContent = 'Не удалось распознать ссылку VK Video: ' + rec.link;
+            p.textContent = 'нет ссылки';
             card.appendChild(p);
+        } else {
+            const embedUrl = getVkEmbedUrl(rec.link);
+            if (embedUrl) {
+                const iframe = document.createElement('iframe');
+                iframe.src = embedUrl;
+                iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;';
+                iframe.allowFullscreen = true;
+                iframe.loading = 'lazy';
+                card.appendChild(iframe);
+            } else {
+                const p = document.createElement('p');
+                p.className = 'no-records';
+                p.textContent = 'Не удалось распознать ссылку VK Video: ' + rec.link;
+                card.appendChild(p);
+            }
         }
 
         recordsList.appendChild(card);
