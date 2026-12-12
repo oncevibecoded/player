@@ -23,6 +23,7 @@
             <div id="tabs">
                 <button class="tab-btn active" data-tab="audio">АУДИО</button>
                 <button class="tab-btn" data-tab="video">ВИДЕО</button>
+                <button class="tab-btn" data-tab="records">ЗАПИСИ</button>
             </div>
             <div id="tab-content">
                 <!-- Аудио вкладка -->
@@ -45,6 +46,19 @@
                     </div>
                     <!-- Грид видео (всегда виден) -->
                     <div id="video-grid"></div>
+                </div>
+                <!-- Вкладка записей (календарь + видео VK) -->
+                <div id="records-tab" class="tab-pane">
+                    <div id="calendar-container">
+                        <div id="calendar-header">
+                            <button id="cal-prev" class="cal-nav" type="button" aria-label="Предыдущий месяц">←</button>
+                            <span id="cal-month-label"></span>
+                            <button id="cal-next" class="cal-nav" type="button" aria-label="Следующий месяц">→</button>
+                        </div>
+                        <div id="calendar-weekdays"></div>
+                        <div id="calendar-grid"></div>
+                    </div>
+                    <div id="records-list"></div>
                 </div>
             </div>
         </div>
